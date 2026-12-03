@@ -8,11 +8,9 @@ alias cdbook="cd $BOOK_DIR"
 alias cdcss="cd $CSS_DIR"
 alias cddb="cd $DB_DIR"
 alias cddev="cd $DEV_DIR"
-#alias cdflutter="cd $FLUTTER_DIR"
 # Goes to root directory of current git repository
 # (replaced by cdgitroot function below).
 # alias cdgitroot="cd \`git rev-parse --git-dir\`; cd .."
-#alias cdgo="cd $GO_DIR"
 alias cdhtml="cd $HTML_DIR"
 alias cdjava="cd $JAVA_DIR"
 alias cdjs="cd $JS_DIR"
@@ -23,21 +21,17 @@ alias cdnode="cd $NODE_DIR"
 alias cdnotes="cd ~/MyUnixEnv/notes"
 alias cdoci="cd $OCI_DIR"
 alias cdpostgres="cd $POSTGRES_DIR"
-#alias cdprag="cd $TRAINING_DIR/htmx/PragmaticBookshelf"
-alias cdprojects="cd $PROJECTS_DIR"
-#alias cdprolog="cd $PROLOG_DIR"
 alias cdpython="cd $PYTHON_DIR":w
 alias cdrust="cd $RUST_DIR"
 alias cdsmalltalk="cd $SMALLTALK_DIR"
+alias cdsoh="cd $SOH_DIR"
 alias cdsqlite="cd $SQLITE_DIR"
-#alias cdsvelte="cd $SVELTE_DIR"
 alias cdswift="cd $SWIFT_DIR"
 alias cdtalks="cd $TRAINING_DIR/talks"
 alias cdtraining="cd $TRAINING_DIR"
 alias cdts="cd $TS_DIR"
 alias cdwc="cd $WEB_COMPONENTS_DIR"
 alias cdwrec="cd $WREC_DIR"
-#alias cdzig="cd $ZIG_DIR"
 
 # Find files aliases
 alias findcss='find3 css'
@@ -47,7 +41,6 @@ alias findjava='find3 java'
 alias findjs='find3 js*'
 alias findjs2='find4 js*'
 alias findjson='find3 json'
-#alias findsvelte='find3 svelte'
 alias findswift='find3 swift'
 alias findts='find3 ts*'
 
@@ -126,10 +119,6 @@ function pushn() {
   git push --no-verify origin $(git rev-parse --abbrev-ref HEAD)
 }
 
-# For gdl-pixbuf
-#export GDK_PIXBUF_LIBRARY="$(brew --prefix gdk-pixbuf)/lib/libgdk_pixbuf-2.0.dylib"
-#export PKG_CONFIG_PATH="$(brew --prefix gdk-pixbuf)/lib/pkgconfig:$PKG_CONFIG_PATH"
-
 # For Lua
 #alias love="/Applications/love.app/Contents/MacOS/love"
 
@@ -146,7 +135,11 @@ case ":$PATH:" in
 esac
 
 # Starship prompt
-#eval "$(starship init zsh)"
+eval "$(starship init zsh)"
+
+# Use these lines when not using Starship
+# PROMPT='$ '
+# RPROMPT=''
 
 # Ruby
 export PATH="$RUBY_PATH:$PATH"
@@ -157,6 +150,9 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Recommended for running nushell.
 export PATH="/opt/homebrew/bin:$PATH"
+
+# LM Studio
+export PATH=$PATH:$HOME/.lmstudio/bin
 
 #[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
@@ -188,6 +184,8 @@ nris() {
   done
 }
 
-PROMPT='$ '
-RPROMPT=''
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/mark/.lmstudio/bin"
+# End of LM Studio CLI section
 

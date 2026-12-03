@@ -1,0 +1,8 @@
+# Mole Purge Paths - Auto-discovered project directories
+# Edit this file to customize, or run: mo purge --paths
+# Add one path per line (supports ~ for home directory)
+
+~/Documents
+~/Documents-OLD
+~/Library/CloudStorage
+~/MyUnixEnv

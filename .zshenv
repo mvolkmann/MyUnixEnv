@@ -4,6 +4,7 @@ export DOCUMENTS_DIR=$HOME/Documents
 export BLOG_DIR=$DOCUMENTS_DIR/blog
 export DEV_DIR=$DOCUMENTS_DIR/dev
 export OCI_DIR=$DOCUMENTS_DIR/oci
+export SOH_DIR=$DOCUMENTS_DIR/StarOfHonolulu
 export PROJECTS_DIR=$DOCUMENTS_DIR/projects
 export TRAINING_DIR=$DOCUMENTS_DIR/training
 
