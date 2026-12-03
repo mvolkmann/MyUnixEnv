@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "gif-search",
   "title": "GIF Search",
-  "description": "Search the Internet for animated GIFs",
+  "description": "Search animated GIFs from Giphy, Klipy and The Finer Gifs Club, and copy, paste or download them, with favorites and recent GIFs.",
   "icon": "command-icon.png",
   "author": "josephschmitt",
   "platforms": [
@@ -21,7 +21,9 @@
     "tim_gailey",
     "clins1994",
     "0xdhrv",
-    "Olli0103"
+    "Olli0103",
+    "alexi.build",
+    "hla_htun"
   ],
   "license": "MIT",
   "categories": [
@@ -33,7 +35,8 @@
     "Giphy",
     "Finer",
     "Klipy",
-    "clips"
+    "clips",
+    "stickers"
   ],
   "commands": [
     {
@@ -55,6 +58,59 @@
       "description": "Browse and search your recently used GIFs across all services",
       "mode": "view",
       "icon": "recents-icon.png"
+    }
+  ],
+  "tools": [
+    {
+      "name": "search-gifs",
+      "title": "Search GIFs",
+      "description": "Find GIFs, GIPHY Clips or GIPHY Stickers by keyword and return media links and available source page links",
+      "instructions": "Search a GIF provider and return media links and available source page links.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words that describe the GIF or reaction to find."
+          },
+          "service": {
+            "type": "string",
+            "description": "Search provider. Use giphy-clips for video clips and giphy-stickers for stickers; defaults to giphy.",
+            "enum": [
+              "giphy",
+              "giphy-clips",
+              "giphy-stickers",
+              "klipy",
+              "klipy-stickers",
+              "klipy-clips",
+              "klipy-memes",
+              "finergifs"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "mediaUrl": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "mediaUrl"
+          ]
+        }
+      },
+      "confirmation": false
     }
   ],
   "preferences": [
@@ -400,5 +456,87 @@
     "fix-lint": "ray lint --fix",
     "lint": "ray lint",
     "publish": "npx @raycast/api@latest publish"
+  },
+  "ai": {
+    "instructions": "When a user asks for a GIF, search for it and include a direct media link in the response.\nUse GIPHY Clips only when the user asks for a clip or video.\nUse GIPHY Stickers only when the user asks for a sticker.\n",
+    "evals": [
+      {
+        "input": "@gif-search Find a GIF of a cat waving hello",
+        "mocks": {
+          "search-gifs": [
+            {
+              "title": "Cat waving hello",
+              "mediaUrl": "https://media.giphy.com/media/cat-wave/giphy.gif",
+              "pageUrl": "https://giphy.com/gifs/cat-wave"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "search-gifs",
+              "arguments": {
+                "query": {
+                  "includes": "cat"
+                }
+              }
+            }
+          },
+          {
+            "includes": "https://media.giphy.com/media/cat-wave/giphy.gif"
+          }
+        ]
+      },
+      {
+        "input": "@gif-search Find a GIPHY clip of someone applauding",
+        "mocks": {
+          "search-gifs": [
+            {
+              "title": "Applause clip",
+              "mediaUrl": "https://media.giphy.com/media/applause/720p.mp4",
+              "pageUrl": "https://giphy.com/clips/applause"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "search-gifs",
+              "arguments": {
+                "service": "giphy-clips"
+              }
+            }
+          },
+          {
+            "includes": "https://media.giphy.com/media/applause/720p.mp4"
+          }
+        ]
+      },
+      {
+        "input": "@gif-search Find a GIPHY sticker of a thumbs up",
+        "mocks": {
+          "search-gifs": [
+            {
+              "title": "Thumbs up sticker",
+              "mediaUrl": "https://media.giphy.com/media/thumbs-up/giphy.gif",
+              "pageUrl": "https://giphy.com/stickers/thumbs-up"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "search-gifs",
+              "arguments": {
+                "service": "giphy-stickers"
+              }
+            }
+          },
+          {
+            "includes": "https://media.giphy.com/media/thumbs-up/giphy.gif"
+          }
+        ]
+      }
+    ]
   }
 }

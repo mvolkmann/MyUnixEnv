@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "kill-process",
   "title": "Kill Process",
-  "description": "Terminate processes sorted by CPU or memory usage",
+  "description": "Find and kill processes sorted by CPU or memory usage, force quit apps and background processes, with AI tools to list and end processes.",
   "icon": "icon.png",
   "author": "rolandleth",
   "contributors": [
@@ -16,7 +16,8 @@
     "mateus_badalotti",
     "jomifepe",
     "0xdhrv",
-    "just_me"
+    "just_me",
+    "ryan_el_ghoul"
   ],
   "platforms": [
     "macOS",
@@ -73,6 +74,63 @@
           }
         },
         "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "pid": {
+              "type": "number"
+            },
+            "cpu": {
+              "type": "number"
+            },
+            "mem": {
+              "type": "number"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "prefPane",
+                "app",
+                "binary",
+                "aggregatedApp"
+              ]
+            },
+            "path": {
+              "type": "string"
+            },
+            "processName": {
+              "type": "string"
+            },
+            "appName": {
+              "type": "string"
+            },
+            "childProcessCount": {
+              "type": "number"
+            },
+            "childProcessIds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "pid",
+            "cpu",
+            "mem",
+            "type",
+            "path",
+            "processName",
+            "appName"
+          ]
+        }
       },
       "confirmation": false
     },

@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "raycast-system-monitor",
   "title": "System Monitor",
-  "description": "Show information and usage related to CPU, memory, power, network and temperature",
+  "description": "Monitor your Mac's CPU, memory, disk, battery, network, fans and temperature, see top processes, and show stats in the menu bar.",
   "icon": "command-icon.png",
   "author": "hossammourad",
   "categories": [
@@ -19,7 +19,8 @@
     "jadenmajid",
     "ADCAdams",
     "TurboCoder13",
-    "Olli0103"
+    "Olli0103",
+    "alexi.build"
   ],
   "commands": [
     {
@@ -91,6 +92,77 @@
       "interval": "10s"
     }
   ],
+  "tools": [
+    {
+      "name": "get-system-status",
+      "title": "Get System Status",
+      "description": "Read current CPU, memory, disk storage, and battery status on this Mac",
+      "instructions": "Read current Mac resource usage for questions about system status and available storage.",
+      "output": {
+        "type": "object",
+        "properties": {
+          "sampledAt": {
+            "type": "string"
+          },
+          "memory": {
+            "type": "object",
+            "properties": {
+              "totalGB": {
+                "type": "number"
+              },
+              "usedGB": {
+                "type": "number"
+              },
+              "pressure": {
+                "type": "string"
+              },
+              "swapUsedMB": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "totalGB",
+              "usedGB",
+              "pressure",
+              "swapUsedMB"
+            ]
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "totalGB": {
+                  "type": "number"
+                },
+                "availableGB": {
+                  "type": "number"
+                },
+                "isExternal": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "totalGB",
+                "availableGB",
+                "isExternal"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sampledAt",
+          "memory",
+          "disks"
+        ]
+      },
+      "confirmation": false
+    }
+  ],
   "dependencies": {
     "@raycast/api": "^1.104.20",
     "@raycast/utils": "^2.2.2",
@@ -125,10 +197,10 @@
   "preferences": [
     {
       "name": "defaultView",
-      "description": "Select active tab upon launch",
+      "description": "Select the view shown on launch",
       "type": "dropdown",
       "required": false,
-      "title": "Default tab",
+      "title": "Default View",
       "placeholder": "placeHolder",
       "data": [
         {
@@ -162,7 +234,7 @@
       "description": "Select cpu usage display mode",
       "type": "dropdown",
       "required": false,
-      "title": "CPU usage display mode",
+      "title": "CPU Usage Display Mode",
       "placeholder": "placeHolder",
       "data": [
         {
@@ -181,7 +253,7 @@
       "description": "Select battery usage display mode",
       "type": "dropdown",
       "required": false,
-      "title": "Battery usage display mode",
+      "title": "Battery Usage Display Mode",
       "placeholder": "placeHolder",
       "data": [
         {
@@ -200,7 +272,7 @@
       "description": "Select disk usage display mode",
       "type": "dropdown",
       "required": false,
-      "title": "Disk usage display mode",
+      "title": "Disk Usage Display Mode",
       "placeholder": "placeHolder",
       "data": [
         {
@@ -219,7 +291,7 @@
       "description": "Select memory usage display mode",
       "type": "dropdown",
       "required": false,
-      "title": "Memory usage display mode",
+      "title": "Memory Usage Display Mode",
       "placeholder": "placeHolder",
       "data": [
         {
@@ -236,5 +308,77 @@
   ],
   "platforms": [
     "macOS"
-  ]
+  ],
+  "ai": {
+    "instructions": "Use the system status tool for questions about this Mac's current CPU, memory, disk, or battery readings.\nTreat the readings as a snapshot and do not infer a trend from one sample.\nIf battery is null, say that battery data is unavailable.\n",
+    "evals": [
+      {
+        "input": "@raycast-system-monitor How much disk space is available on my Mac?",
+        "mocks": {
+          "get-system-status": {
+            "sampledAt": "2026-09-26T12:00:00.000Z",
+            "cpuUsagePercent": 18,
+            "memory": {
+              "totalGB": 16,
+              "usedGB": 9,
+              "pressure": "Normal",
+              "swapUsedMB": 0
+            },
+            "disks": [
+              {
+                "name": "Macintosh HD",
+                "totalGB": 500,
+                "availableGB": 125,
+                "isExternal": false
+              }
+            ],
+            "battery": null
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "get-system-status"
+          },
+          {
+            "includes": "125"
+          }
+        ]
+      },
+      {
+        "input": "@raycast-system-monitor What is my current CPU usage and memory pressure?",
+        "mocks": {
+          "get-system-status": {
+            "sampledAt": "2026-09-26T12:00:00.000Z",
+            "cpuUsagePercent": 42,
+            "memory": {
+              "totalGB": 16,
+              "usedGB": 12,
+              "pressure": "Warning",
+              "swapUsedMB": 512
+            },
+            "disks": [
+              {
+                "name": "Macintosh HD",
+                "totalGB": 500,
+                "availableGB": 125,
+                "isExternal": false
+              }
+            ],
+            "battery": null
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "get-system-status"
+          },
+          {
+            "includes": "42"
+          },
+          {
+            "includes": "Warning"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "color-picker",
   "title": "Color Picker",
-  "description": "Pick and organize colors, everywhere on your Mac",
+  "description": "Pick colors from anywhere on screen, copy them as HEX, RGB, HSL or OKLCH, convert and name colors, and save favorites in the menu bar.",
   "icon": "icon.png",
   "author": "thomas",
   "contributors": [
@@ -20,7 +20,9 @@
     "elibattistoni",
     "clins1994",
     "just_me",
-    "ray.dhruv"
+    "0xdhrv",
+    "alexi.build",
+    "muhammadrizo"
   ],
   "pastContributors": [
     "thomaslombart"
@@ -38,11 +40,18 @@
       "preferences": [
         {
           "name": "showColorName",
-          "title": "Show color name after picking",
+          "label": "Show color name after picking",
           "description": "Show the name of the picked color after picking",
           "type": "checkbox",
-          "label": "Show",
           "default": false,
+          "required": false
+        },
+        {
+          "name": "closeRaycast",
+          "label": "Close Raycast before picking color",
+          "description": "Disable if you want to pick a color in the Raycast window. You can still use a keyboard shortcut to not see the Raycast window.",
+          "type": "checkbox",
+          "default": true,
           "required": false
         }
       ]
@@ -159,6 +168,406 @@
       ]
     }
   ],
+  "tools": [
+    {
+      "name": "convert-color",
+      "title": "Convert Color",
+      "description": "Convert a CSS color to a requested format.",
+      "instructions": "Convert a valid CSS color value to another color format.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string",
+            "description": "A CSS color value, such as #FF6363, rgb(255 99 99), hsl(0 100% 69%), or rebeccapurple."
+          },
+          "format": {
+            "type": "string",
+            "description": "The color format to return.",
+            "enum": [
+              "hex",
+              "hex-lower-case",
+              "hex-no-prefix",
+              "rgb",
+              "rgb-percentage",
+              "rgba",
+              "rgba-percentage",
+              "hsla",
+              "hsva",
+              "oklch",
+              "lch",
+              "p3"
+            ]
+          }
+        },
+        "required": [
+          "color",
+          "format"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "hex",
+              "hex-lower-case",
+              "hex-no-prefix",
+              "rgb",
+              "rgb-percentage",
+              "rgba",
+              "rgba-percentage",
+              "hsla",
+              "hsva",
+              "oklch",
+              "lch",
+              "p3"
+            ]
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "input",
+          "format",
+          "color"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "name-color",
+      "title": "Name Color",
+      "description": "Find the closest names for a CSS color.",
+      "instructions": "Find the closest human-readable names for a color across the supported color-name palettes.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string",
+            "description": "A CSS color value, such as #663399, rgb(102 51 153), or rebeccapurple."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Number of nearest color names to return. Defaults to 5 and must be between 1 and 10."
+          }
+        },
+        "required": [
+          "color"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hex": {
+                  "type": "string"
+                },
+                "distance": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "hex",
+                "distance"
+              ]
+            }
+          }
+        },
+        "required": [
+          "color",
+          "names"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "list-saved-colors",
+      "title": "List Saved Colors",
+      "description": "List colors in Color Picker history or favorites.",
+      "instructions": "List colors saved in Color Picker, newest first.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Choose whether to return all saved colors or only favorites.",
+            "enum": [
+              "all",
+              "favorites"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "Only return colors in this group or its subgroups. Nested groups are written with slashes, for example \"Work/Calendar\"."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of colors to return. Defaults to 20 and must be between 1 and 100."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "enum": [
+              "all",
+              "favorites"
+            ]
+          },
+          "totalCount": {
+            "type": "number"
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "isFavorite": {
+                  "type": "boolean"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "savedAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "color",
+                "title",
+                "isFavorite",
+                "group",
+                "savedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "filter",
+          "totalCount",
+          "colors"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "save-colors",
+      "title": "Save Colors",
+      "description": "Save CSS colors to Color Picker history or favorites.",
+      "instructions": "Save one or more colors to Color Picker history so they appear in Organize Colors and the menu bar.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "string",
+            "description": "One or more valid CSS color values separated by semicolons, for example \"#FF6363; #66D3BB\"."
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "colors"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "savedCount": {
+            "type": "number"
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "savedCount",
+          "colors",
+          "favorite",
+          "message"
+        ]
+      },
+      "confirmation": true
+    },
+    {
+      "name": "analyze-contrast",
+      "title": "Analyze Contrast",
+      "description": "Check WCAG contrast between foreground and background colors.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "foreground": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "foreground",
+          "background"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "foreground": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "ratio": {
+            "type": "number"
+          },
+          "passes": {
+            "type": "object",
+            "properties": {
+              "aaNormalText": {
+                "type": "boolean"
+              },
+              "aaLargeText": {
+                "type": "boolean"
+              },
+              "aaaNormalText": {
+                "type": "boolean"
+              },
+              "aaaLargeText": {
+                "type": "boolean"
+              },
+              "nonText": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "aaNormalText",
+              "aaLargeText",
+              "aaaNormalText",
+              "aaaLargeText",
+              "nonText"
+            ]
+          }
+        },
+        "required": [
+          "foreground",
+          "background",
+          "ratio",
+          "passes"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "generate-color-scale",
+      "title": "Generate Color Scale",
+      "description": "Generate an 11-step OKLCH color scale from an opaque base color.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "color"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "baseColor": {
+            "type": "string"
+          },
+          "colorSpace": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "color"
+              ]
+            }
+          }
+        },
+        "required": [
+          "baseColor",
+          "colorSpace",
+          "scale"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "format-palette",
+      "title": "Format Palette",
+      "description": "Format CSS colors as JSON, CSS variables, or CSS classes.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "colors",
+          "format"
+        ]
+      },
+      "output": {
+        "type": "string"
+      },
+      "confirmation": false
+    }
+  ],
   "preferences": [
     {
       "data": [
@@ -220,23 +629,23 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.104.6",
-    "@raycast/utils": "^2.2.2",
+    "@raycast/api": "^2.10.1",
+    "@raycast/utils": "^2.3.3",
     "color-namer": "^1.4.0",
-    "colorjs.io": "^0.5.1",
-    "lodash": "^4.17.23",
-    "raycast-cross-extension": "^0.2.3"
+    "colorjs.io": "^0.7.1",
+    "lodash": "^4.18.1",
+    "raycast-cross-extension": "^0.3.0"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.1.1",
+    "@raycast/eslint-config": "^2.2.0",
     "@types/color-namer": "^1.3.3",
-    "@types/lodash": "^4.17.23",
-    "@types/node": "^24.2.1",
-    "@types/react": "^19.2.10",
-    "eslint": "^9.39.2",
-    "prettier": "^3.8.1",
-    "react": "^19.2.4",
-    "typescript": "^5.9.2"
+    "@types/lodash": "^4.17.27",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "eslint": "^10.13.0",
+    "prettier": "^3.9.10",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3"
   },
   "scripts": {
     "build": "ray build",
