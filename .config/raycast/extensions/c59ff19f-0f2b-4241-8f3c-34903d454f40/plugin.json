@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raycast-system-monitor",
+  "description": "Monitor your Mac's CPU, memory, disk, battery, network, fans and temperature, see top processes, and show stats in the menu bar.",
+  "author": {
+    "name": "hossammourad"
+  },
+  "license": "MIT"
+}

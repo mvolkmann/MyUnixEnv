@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gif-search",
+  "description": "Search animated GIFs from Giphy, Klipy and The Finer Gifs Club, and copy, paste or download them, with favorites and recent GIFs.",
+  "author": {
+    "name": "josephschmitt"
+  },
+  "license": "MIT",
+  "keywords": [
+    "Giphy",
+    "Finer",
+    "Klipy",
+    "clips",
+    "stickers"
+  ]
+}

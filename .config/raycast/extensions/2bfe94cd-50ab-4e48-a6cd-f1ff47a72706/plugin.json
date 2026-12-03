@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "music",
+  "description": "Control Apple Music from your keyboard: play, pause, skip, search your library and the catalog, rate or add songs to playlists, with a menu bar player.",
+  "author": {
+    "name": "fedevitaledev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "player",
+    "media"
+  ]
+}

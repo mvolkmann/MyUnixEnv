@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "toggle-menu-bar",
+  "description": "Toggle auto-hide of the macOS menu bar between two modes, or pick one of the four menu bar visibility options.",
+  "author": {
+    "name": "iamyeizi"
+  },
+  "license": "MIT"
+}

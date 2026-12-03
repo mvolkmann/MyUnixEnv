@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mole",
+  "description": "Clean and optimize your Mac with Mole: free disk space, uninstall apps, remove node_modules and installers, analyze disk usage and monitor system health.",
+  "author": {
+    "name": "jlrochin"
+  },
+  "license": "MIT"
+}

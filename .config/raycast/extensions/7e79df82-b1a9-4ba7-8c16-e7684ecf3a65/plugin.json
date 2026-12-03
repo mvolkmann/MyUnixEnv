@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "port-manager",
+  "description": "Find which process is using a port, list open TCP ports, kill the process listening on a port, and name ports, on Mac and Windows.",
+  "author": {
+    "name": "lucaschultz"
+  },
+  "license": "MIT"
+}

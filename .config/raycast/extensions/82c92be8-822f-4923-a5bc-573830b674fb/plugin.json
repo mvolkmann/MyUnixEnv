@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "coffee",
+  "description": "Keep your computer awake and prevent sleep for a set time, until a time, while an app runs, or on a schedule, with menu bar status. Like caffeinate.",
+  "author": {
+    "name": "mooxl"
+  },
+  "license": "MIT",
+  "keywords": [
+    "caffeinate",
+    "awake"
+  ]
+}

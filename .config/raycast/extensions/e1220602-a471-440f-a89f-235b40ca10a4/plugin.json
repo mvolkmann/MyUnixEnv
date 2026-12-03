@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cleanshotx",
+  "description": "Take screenshots, record your screen, capture scrolling pages and text with OCR, annotate and pin captures with CleanShot X on your Mac.",
+  "author": {
+    "name": "Aayush9029"
+  },
+  "license": "MIT"
+}
