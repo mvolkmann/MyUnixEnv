@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "color-picker",
-  "description": "Pick colors from anywhere on screen, copy them as HEX, RGB, HSL or OKLCH, convert and name colors, and save favorites in the menu bar.",
-  "author": {
-    "name": "thomas"
-  },
-  "license": "MIT"
-}

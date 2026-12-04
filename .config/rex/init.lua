@@ -36,13 +36,19 @@ rex.bind("ctrl+6", "pane.send_key", { key = "ctrl+shift+6" })
 rex.bind("ctrl+7", "pane.send_key", { key = "ctrl+shift+-" })
 rex.bind("ctrl+8", "pane.send_key", { key = "backspace" })
 
-rex.action {
+rex.action({
   name = "new_named_tab",
   title = "New Named Tab",
   run = function(ctx, args)
-    rex.client.queue("client.tab.new")
-    rex.client.queue("client.tab.rename")
-  end,
-}
+    local script = 'rex.client.queue("client.tab.new"); ' ..
+      'rex.sleep(0.5); ' ..
+      'rex.client.queue("client.tab.rename")'
+
+    rex.exec.start(
+      {"rex", "do", "-e", script},
+      {detach = true}
+    )
+  end
+})
 
 rex.bind("cmd+t", "new_named_tab")

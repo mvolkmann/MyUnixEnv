@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "sf-symbols-search",
-  "description": "Search Apple SF Symbols by name or category and copy or paste the symbol or its name, with pinned and recently used symbols.",
-  "author": {
-    "name": "jffrykkn"
-  },
-  "license": "MIT"
-}

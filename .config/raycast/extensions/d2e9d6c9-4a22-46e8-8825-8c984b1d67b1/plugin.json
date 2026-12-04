@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "fuzzy-file-search",
-  "description": "Fuzzy-search files and folders by their full path on your Mac, using fd for indexing and fzf for filtering.",
-  "author": {
-    "name": "erykksc"
-  },
-  "license": "MIT"
-}

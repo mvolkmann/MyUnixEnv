@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "raycast-gemini",
-  "description": "Ask Google Gemini questions, chat with Gemini models, ask about your screen or selected text, and summarize, translate or rewrite text.",
-  "author": {
-    "name": "EvanZhouDev"
-  },
-  "license": "MIT"
-}

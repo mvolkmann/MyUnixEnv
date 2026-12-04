@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "apple-reminders",
-  "description": "Create, view and complete Apple Reminders, add reminders in natural language with AI, set location reminders and see them in the menu bar.",
-  "author": {
-    "name": "thomaslombart"
-  },
-  "license": "MIT"
-}

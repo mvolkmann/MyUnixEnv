@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "raycast-arcade",
-  "description": "Play Tetris, Snake, 2048, Wordle and the Chrome Dino game as ASCII games in Raycast.",
-  "author": {
-    "name": "EvanZhouDev"
-  },
-  "license": "MIT"
-}
